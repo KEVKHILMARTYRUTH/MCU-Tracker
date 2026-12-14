@@ -988,12 +988,12 @@
       </div>
 
       <nav class="nav-tabs" aria-label="Main Navigation">
-        <button type="button" class="nav-tab active" data-tab="tracker" onclick="switchTab('tracker')">📺 Tracker</button>
-        <button type="button" class="nav-tab" data-tab="quests" onclick="switchTab('quests')">🏆 Quests &amp; Rewards <span class="nav-badge" id="navQuestBadge">0/13</span></button>
+        <button type="button" class="nav-tab active" data-tab="tracker">📺 Tracker</button>
+        <button type="button" class="nav-tab" data-tab="quests">🏆 Quests &amp; Rewards <span class="nav-badge" id="navQuestBadge">0/13</span></button>
       </nav>
 
       <div class="top-actions">
-        <button type="button" class="btn btn-primary" id="btnSaveConfig">⬇ Save</button>
+        <button type="button" class="btn btn-primary" id="btnSaveConfig">⬇ Save <span class="unsaved-dot" id="unsavedDot"></span></button>
         <button type="button" class="btn" id="btnLoadConfig">⬆ Load</button>
         <input type="file" id="configFileInput" accept=".json,application/json" style="display:none">
       </div>
@@ -1004,9 +1004,9 @@
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
           <input type="text" class="search-input" id="searchInput" placeholder="Search movies, shows, episodes, characters, or credit scenes..." autocomplete="off">
-          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+          <button type="button" class="search-clear" id="btnClearSearch" aria-label="Clear search">&times;</button>
         </div>
-        <button type="button" class="btn-filters-toggle" id="btnFiltersToggle" onclick="toggleFiltersDrawer()">
+        <button type="button" class="btn-filters-toggle" id="btnToggleFilters">
           ⚙ Filters <span class="filter-count-badge" id="filterCountBadge" style="display:none">0</span>
         </button>
       </div>
@@ -1020,7 +1020,7 @@
             <option value="timeline">In-Universe Timeline Order (Flat)</option>
           </select>
 
-          <select id="scopeSelect" class="ctrl-select" aria-label="Scope">
+          <select id="scopeFilter" class="ctrl-select" aria-label="Scope">
             <option value="all">Full Road to Secret Wars (MCU + Multiverse + TV)</option>
             <option value="mcu">MCU Core Only (Phases 1–6)</option>
             <option value="multiverse">Multiverse Saga Only (Phases 4–6)</option>
@@ -1607,7 +1607,7 @@ function jumpToItem(itemId) {
   const si = document.getElementById("searchInput");
   if (si && si.value) {
     si.value = "";
-    const sc = document.getElementById("searchClear");
+    const sc = document.getElementById("btnClearSearch");
     if (sc) sc.classList.remove("show");
   }
   const st = getItemStatus(item).status;
@@ -1617,11 +1617,11 @@ function jumpToItem(itemId) {
   }
   if (state.scope === "mcu" && !item.phase.startsWith("phase")) {
     state.scope = "all";
-    const sel = document.getElementById("scopeSelect");
+    const sel = document.getElementById("scopeFilter");
     if (sel) sel.value = "all";
   } else if (state.scope === "multiverse" && !["phase4","phase5","phase6"].includes(item.phase)) {
     state.scope = "all";
-    const sel = document.getElementById("scopeSelect");
+    const sel = document.getElementById("scopeFilter");
     if (sel) sel.value = "all";
   }
 
@@ -1657,7 +1657,7 @@ function toggleFiltersDrawer() {
 
 function syncFiltersDrawerUI() {
   const drawer = document.getElementById("stickyFiltersDrawer");
-  const btn = document.getElementById("btnFiltersToggle");
+  const btn = document.getElementById("btnToggleFilters");
   if (drawer) drawer.classList.toggle("collapsed", !filtersOpen);
   if (btn) btn.classList.toggle("open", filtersOpen);
   let activeCount = 0;
